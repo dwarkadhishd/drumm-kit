@@ -5,8 +5,9 @@
 
 var drums = document.querySelectorAll(".drum").length; // returns number of drums in the snippet
 
-for(var i = 0; i<document.querySelectorAll("drums").length; i++) {
-    document.querySelectorAll("button")[i].addEventListener("click", function(){
-        alert("I got Clicked");
-    }); 
+for (var i = 0; i < drums; i++) {
+    document.querySelectorAll(".drum")[i].addEventListener("click", function() {
+        var audio = new Audio("sounds/tom-1.mp3");
+        audio.play();
+    });
 }
