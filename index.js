@@ -1,28 +1,24 @@
-// Core Rule: querySelectorAll() returns a list of elements; use a loop to attach an event listener to each one.
-// Syntax: elements[i].addEventListener("event", function() { /* code */ });
-// Match your selectors! In your snippet, the loop counts ".drum" length, but attaches clicks to "button". If there are extra buttons on the page, the index [i] will mismatch.
-
-
 var drums = document.querySelectorAll(".drum").length; // returns number of drums in the snippet
 
+// detecting button presses 
 for (var i = 0; i < drums; i++) {
     document.querySelectorAll(".drum")[i].addEventListener("click", function() {
         // this.style.color = "white"; // Changes text color ONLY for the clicked button
 
         var buttoninnerHTML = this.innerHTML;
+        makeSound(buttoninnerHTML);
 
-// Core Rule: Use "switch" to check one value against multiple exact options cleanly, and "new Audio()" to load and play sound files.
-//  Syntax:    switch (expression) { 
-//             case "val": 
-//             /* code */ 
-//             break; 
-//             default: /* fallback */ 
-//         }
-//            const sound = new Audio("path/to/file.mp3"); sound.play();
-// Never forget "break;" at the end of each case—without it, JS falls through and runs the cases below it too.
-// Audio file paths are relative to your HTML file (index.html), NOT your JS folder.
-// Unlike if(), "case" does not need parentheses—write `case "w":` instead of `case("w"):`.
-        switch(buttoninnerHTML) {
+    });
+}
+// detecting keyboard presses
+document.addEventListener("keydown", function(event){
+    makeSound(event.key);
+});
+
+
+// Both mouse clicks and keyboard presses now share ONE sound function:
+function makeSound (key) {
+        switch(key) {
             case("w"): 
                 var tom4 = new Audio("sounds/tom-4.mp3");
                 tom4.play();
@@ -58,9 +54,10 @@ for (var i = 0; i < drums; i++) {
                 crash.play();
             break;
             
-            default: console.log(buttoninnerHTML);
+            default: console.log(key);
             
         }
-    });
 }
+
+
 
