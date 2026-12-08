@@ -7,12 +7,14 @@ for (var i = 0; i < drums; i++) {
 
         var buttoninnerHTML = this.innerHTML;
         makeSound(buttoninnerHTML);
+        buttonAnimation(buttoninnerHTML);
 
     });
 }
 // detecting keyboard presses
 document.addEventListener("keydown", function(event){
     makeSound(event.key);
+    buttonAnimation(event.key);
 });
 
 
@@ -59,5 +61,11 @@ function makeSound (key) {
         }
 }
 
-
+function buttonAnimation (currentKey) {
+    var activeButton = document.querySelector("." + currentKey);
+    activeButton.classList.add("pressed");
+    setTimeout(function() {
+        activeButton.classList.remove('pressed');
+    }, 100);
+}
 
