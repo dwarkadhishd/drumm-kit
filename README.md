@@ -28,5 +28,4 @@ Created as a learning project following Dr. Angela Yu's Udemy Web Development Bo
 
 [GitHub Profile](https://github.com/dwarkadhishd)
 
-## Visit Website 
-[Click to visit](https://dwarkadhishd.github.io/drumm-kit/index.html)
+[Click To Visit Drumm Kit Webisite](https://dwarkadhishd.github.io/drumm-kit/index.html)
